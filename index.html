@@ -13,11 +13,17 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Caveat:wght@600&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add("js");</script>
 
-<!-- ════════ ANTES DE PUBLICAR ════════
-  1. Troque o link do checkout na linha "const CHECKOUT" no fim deste arquivo.
-  2. Se quiser um e-mail de contato no rodapé, acrescente uma linha lá.
-  3. Cole o código do Pixel da Meta logo abaixo deste comentário.
-  ═══════════════════════════════════ -->
+<!-- Checkout: linha "const CHECKOUT" no fim do arquivo. Pixel da Meta: logo abaixo. -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '2030630524541265');
+fbq('track', 'PageView');
+fbq('track', 'ViewContent', { content_name: 'Kit Devocional 2027', value: 19.90, currency: 'BRL' });
+</script>
 
 <style>
   /* Mesa de estudo: papel, verde-garrafa, marca-texto amarelo e anotações a caneta.
@@ -585,9 +591,12 @@
 
 <script>
   // Troque pelo link do seu checkout (Kiwify, Hotmart etc.).
-  const CHECKOUT = "COLE_AQUI_O_LINK_DO_CHECKOUT";
+  const CHECKOUT = "https://pay.kiwify.com.br/EdyZipy";
   if (CHECKOUT.startsWith("http")) {
-    document.querySelectorAll("[data-checkout]").forEach(a => { a.href = CHECKOUT; });
+    document.querySelectorAll("[data-checkout]").forEach(a => {
+      a.href = CHECKOUT;
+      a.addEventListener("click", () => { if (window.fbq) fbq("track", "InitiateCheckout", { value: 19.90, currency: "BRL" }); });
+    });
   }
 
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
